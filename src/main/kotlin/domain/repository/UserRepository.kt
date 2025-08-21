@@ -7,4 +7,3 @@ interface UserRepository {
     fun find(email: String): UserPrincipal?
     fun find(id: Long): User?
 }
-

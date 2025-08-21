@@ -1,9 +1,7 @@
 package jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.plugins
 
-import com.sun.tools.attach.spi.AttachProvider.providers
 import io.ktor.server.application.Application
 import io.ktor.server.plugins.di.dependencies
-import io.ktor.server.plugins.di.provide
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.application.service.AdminBookService
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.application.service.AuthenticationService
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.application.service.BookService
@@ -19,24 +17,20 @@ import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.infrastructure.repos
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.infrastructure.repository.RentalRepositoryImpl
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.infrastructure.repository.UserRepositoryImpl
 
-//DIのルールを指定する
 fun Application.configureDI() {
     dependencies {
-        // <>どの型をDIに登録するかを指定(インターフェースが入る)
-        // クラス名::class でクラスのメタ情報を取得「リフレクション」
-
-        //各エンティティクラスのコンパニオンオブジェクトのインジェクション
+        // 各エンティティクラスのコンパニオンオブジェクトのインジェクション
         provide<BookEntity.Companion> { BookEntity }
         provide<RentalLogEntity.Companion> { RentalLogEntity }
         provide<UserEntity.Companion> { UserEntity }
         provide<BookWithRentalLogEntity.Companion> { BookWithRentalLogEntity }
 
-        //各リポジトリのインジェクション
+        // 各リポジトリのインジェクション
         provide<BookRepository>(BookRepositoryImpl::class)
         provide<UserRepository>(UserRepositoryImpl::class)
-        provide<RentalRepository> (RentalRepositoryImpl::class)
+        provide<RentalRepository>(RentalRepositoryImpl::class)
 
-        //各サービスのインジェクション
+        // 各サービスのインジェクション
         provide(BookService::class)
         provide(AuthenticationService::class)
         provide(RentalService::class)

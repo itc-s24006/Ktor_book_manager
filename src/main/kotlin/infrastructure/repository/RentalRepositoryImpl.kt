@@ -13,26 +13,26 @@ class RentalRepositoryImpl(
     private val rentalLogCompanion: RentalLogEntity.Companion,
     private val bookCompanion: BookEntity.Companion,
     private val userCompanion: UserEntity.Companion
-): RentalRepository {
-    override fun find(id: Long): RentalInfo? = transaction {
+) : RentalRepository {
+    override fun find(id: Long): RentalInfo? = transaction{
         rentalLogCompanion.findById(id)?.let(::toModel)
     }
 
     override fun startRental(rental: RentalInfo): RentalInfo = transaction {
         rentalLogCompanion.new {
             book = bookCompanion.findById(rental.book.id)
-                ?: throw IllegalArgumentException("Book with id ${rental.book.id} not found")
+                ?: throw IllegalStateException("Book not found??")
             user = userCompanion.findById(rental.user.id)
-                ?: throw IllegalArgumentException("User with id ${rental.user.id} not found")
+                ?: throw IllegalStateException("User not found??")
             rentalDatetime = rental.rentalDatetime
             returnDeadline = rental.returnDeadline
         }.let(::toModel)
     }
 
-    override fun endRental(rental: RentalInfo): RentalInfo  = transaction {
+    override fun endRental(rental: RentalInfo): RentalInfo = transaction {
         rentalLogCompanion.findByIdAndUpdate(rental.id) { entity ->
-            entity.returnDatetime = rental.returnDatetime
-        }?.let(::toModel) ?: throw IllegalArgumentException("Rental with id ${rental.id} not found")
+            entity.returnDatetime = rental.rentalDatetime
+        }?.let(::toModel) ?: throw IllegalArgumentException("Rental log not found")
     }
 
     private fun toModel(entity: RentalLogEntity): RentalInfo = entity.run {

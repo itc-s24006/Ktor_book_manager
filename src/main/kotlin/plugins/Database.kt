@@ -10,6 +10,11 @@ import org.jetbrains.exposed.v1.jdbc.SchemaUtils
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.jetbrains.exposed.v1.migration.MigrationUtils
 
+/**
+ * Ktorアプリケーションのデータベース設定を行う関数
+ *
+ * データベース接続を確立し、必要なテーブルを作成する
+ */
 fun Application.configureDatabase() {
     Database.connect(
         url = environment.config.property("database.url").getString(),
@@ -19,9 +24,9 @@ fun Application.configureDatabase() {
     )
     transaction {
         //SchemaUtils   exposedのクラス
-/*      マイグレーション  exposedとの差異を検出して、必要なテーブルを作成する(アプリケーション起動時に実行)
-        テーブルが存在しない場合 → 作成する
-        テーブルが存在する場合 → 何もしない*/
+/*              マイグレーション  exposedとの差異を検出して、必要なテーブルを作成する(アプリケーション起動時に実行)
+                テーブルが存在しない場合 → 作成する
+                テーブルが存在する場合 → 何もしない*/
         SchemaUtils.create(
             Books, Users, RentalLogs
         )
@@ -30,11 +35,10 @@ fun Application.configureDatabase() {
         val statements = MigrationUtils.statementsRequiredForDatabaseMigration(
             Books, Users, RentalLogs
         )
-
         //空じゃなければ、マイグレーションを実行する
         statements.forEach {
-            logger.info("Executing migration statement: $it")
-            exec(it) //SQLを実行する
+            logger.info("Executing statement: $it")
+            exec(it)
         }
     }
 }

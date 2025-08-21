@@ -1,6 +1,5 @@
 package jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.presentation.form
 
-
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.domain.model.BookWithRental
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.domain.model.RentalWithUser
 import kotlinx.datetime.LocalDate

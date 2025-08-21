@@ -56,9 +56,6 @@ fun Route.rentalRouting() {
     }
 }
 
-/**
- * 貸出のリクエストパスリソースを定義します。
- */
 @Resource("/rental")
 class Rental {
     @Resource("/start")

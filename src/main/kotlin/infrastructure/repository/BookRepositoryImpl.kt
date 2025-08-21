@@ -7,20 +7,21 @@ import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.domain.model.User
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.domain.repository.BookRepository
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.infrastructure.database.entity.BookEntity
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.infrastructure.database.entity.BookWithRentalLogEntity
-import kotlinx.datetime.LocalDate
-import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.infrastructure.database.table.Books
+import kotlinx.datetime.LocalDate
 import org.jetbrains.exposed.v1.core.and
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 class BookRepositoryImpl(
     val bookWithRentalLogCompanion: BookWithRentalLogEntity.Companion,
-    val bookCompanion: BookEntity.Companion
+    val bookCompanion: BookEntity.Companion,
 ) : BookRepository {
+
     override fun findAllWithRental(): List<BookWithRental> = transaction {
-            bookWithRentalLogCompanion.find {
-                Books.isDeleted eq false
-            }.map(::toModel)
-        }
+        bookWithRentalLogCompanion.find {
+            Books.isDeleted eq false
+        }.map(::toModel)
+    }
 
     // 指定されたIDの本とそのレンタル情報を取得
     // もし本が存在しない場合はnullを返す
@@ -30,7 +31,6 @@ class BookRepositoryImpl(
         }.singleOrNull()?.let(::toModel)
     }
 
-    //登録、情報取得
     override fun register(book: Book): Book = transaction {
         bookCompanion.new {
             title = book.title
@@ -59,32 +59,32 @@ class BookRepositoryImpl(
         } ?: throw IllegalArgumentException("Book with id $id not found")
         Unit
     }
-}
 
-private fun toModel(entity: BookEntity): Book = entity.run {
-    Book(
-        id = id.value,
-        title = title,
-        author = author,
-        releaseDate = releaseDate
-    )
-}
-
-private fun toModel(entity: BookWithRentalLogEntity): BookWithRental = entity.run {
-    BookWithRental(
-        book = Book(
+    private fun toModel(entity: BookEntity): Book = entity.run {
+        Book(
             id = id.value,
             title = title,
             author = author,
             releaseDate = releaseDate
-        ),
-        currentLog?.run {
-            RentalWithUser(
+        )
+    }
+
+    private fun toModel(entity: BookWithRentalLogEntity): BookWithRental = entity.run {
+        BookWithRental(
+            book = Book(
                 id = id.value,
-                user = User(user.id.value, user.name),
-                rentalDatetime = rentalDatetime,
-                returnDeadline = returnDeadline,
-            )
-        }
-    )
+                title = title,
+                author = author,
+                releaseDate = releaseDate
+            ),
+            rental = currentLog?.run {
+                RentalWithUser(
+                    id = id.value,
+                    user = User(user.id.value, user.name),
+                    rentalDatetime = rentalDatetime,
+                    returnDeadline = returnDeadline,
+                )
+            }
+        )
+    }
 }

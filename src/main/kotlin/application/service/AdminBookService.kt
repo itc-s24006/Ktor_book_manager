@@ -4,7 +4,7 @@ import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.domain.model.Book
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.domain.repository.BookRepository
 import kotlinx.datetime.LocalDate
 
-/*
+/**
  * 書籍の管理(登録・更新・削除)を行うサービスクラス
  */
 class AdminBookService(

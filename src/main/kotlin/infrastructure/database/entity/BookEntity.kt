@@ -5,8 +5,8 @@ import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.dao.LongEntity
 import org.jetbrains.exposed.v1.dao.LongEntityClass
 
+ // 書籍情報を表すエンティティ
 class BookEntity(id: EntityID<Long>) : LongEntity(id) {
-    //LongEntityクラスを継承したオブジェクト作成
     companion object : LongEntityClass<BookEntity>(Books)
 
     var title by Books.title

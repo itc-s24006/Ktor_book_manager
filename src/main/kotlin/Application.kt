@@ -18,6 +18,6 @@ fun Application.module() { //順番大事
     configureDI()
     configureSessions()
     configureAuthentication()
-    configureRouting()
     configureContentNegotiation()
+    configureRouting()
 }

@@ -9,5 +9,4 @@ object Books : LongIdTable("books") {
     val releaseDate = date("release_date") // 書籍のリリース日
     // isDeletedは論理削除フラグで、デフォルトはfalse
     val isDeleted = bool("is_deleted").default(false)
-
 }

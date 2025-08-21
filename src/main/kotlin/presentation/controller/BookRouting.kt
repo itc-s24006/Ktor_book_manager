@@ -1,19 +1,20 @@
 package jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.presentation.controller
 
 import io.ktor.http.HttpStatusCode
-import io.ktor.resources.Resource
-import io.ktor.server.plugins.di.dependencies
-import io.ktor.server.resources.get
-import io.ktor.server.response.respond
+import io.ktor.resources.*
+import io.ktor.server.plugins.di.*
+import io.ktor.server.resources.*
+import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.application.service.BookService
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.presentation.form.BookInfo
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.presentation.form.GetBookDetailResponse
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.presentation.form.GetBookListResponse
 
-
 fun Route.bookRouting() {
     val service: BookService by application.dependencies
+
+    // 書籍の一覧を取得するエンドポイント
     get<Books.List> { params ->
         val books = service.getList().map(::BookInfo)
         call.respond(GetBookListResponse(books))

@@ -1,6 +1,5 @@
 package jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.infrastructure.repository
 
-
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.domain.model.User
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.domain.model.UserPrincipal
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.domain.repository.UserRepository
@@ -8,25 +7,18 @@ import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.infrastructure.datab
 import jp.ac.it_college.std.s24006.kotlin.ktor.book.manager.infrastructure.database.table.Users
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
-class UserRepositoryImpl : UserRepository {
-    override fun find(email: String): UserPrincipal? {
-        return transaction {
-            UserEntity.find {
-                Users.email eq email
-            }.singleOrNull()?.let(::toModel)
-            // ↑ emailはUnique制約だから、1件以上返ることはないからsingleOrNull
-        }
+class UserRepositoryImpl(
+    val userCompanion: UserEntity.Companion
+) : UserRepository {
+    override fun find(email: String): UserPrincipal? = transaction {
+        userCompanion.find {
+            Users.email eq email
+        }.singleOrNull()?.let(::toModel)
+        // ↑ emailはUnique制約だから、1件以上返ることはないからsingleOrNull
     }
 
-    override fun find(id: Long): User? {
-        return transaction {
-            UserEntity.findById(id)?.let { entity ->
-                User(
-                    id = entity.id.value,
-                    name = entity.name,
-                )
-            }
-        }
+    override fun find(id: Long): User? = transaction {
+        userCompanion.findById(id)?.let(::toSimpleModel)
     }
 
     private fun toModel(entity: UserEntity): UserPrincipal = entity.run {
@@ -35,7 +27,14 @@ class UserRepositoryImpl : UserRepository {
             email = email,
             name = name,
             password = password,
-            roleType = roleType,
+            roleType = roleType
+        )
+    }
+
+    private fun toSimpleModel(entity: UserEntity): User = entity.run {
+        User(
+            id = id.value,
+            name = name
         )
     }
 }

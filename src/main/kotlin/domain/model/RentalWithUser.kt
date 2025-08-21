@@ -10,5 +10,5 @@ data class RentalWithUser(
 ) {
     // Spring Boot 版との互換性のために追加
     val userId: Long
-    get() = user.id
+        get() = user.id
 }

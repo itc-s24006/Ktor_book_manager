@@ -11,7 +11,7 @@ import kotlin.time.Duration.Companion.hours
 
 fun Application.configureSessions() {
     install(Sessions) {
-        cookie<UserPrincipal>("bms", SessionStorageMemory()){
+        cookie<UserPrincipal>("bms", SessionStorageMemory()) {
             cookie.path = "/"
             cookie.maxAge = 1.hours
         }

@@ -5,5 +5,5 @@ data class BookWithRental(
     val rental: RentalWithUser?
 ) {
     val isRental: Boolean
-    get() = rental != null
+        get() = rental != null
 }

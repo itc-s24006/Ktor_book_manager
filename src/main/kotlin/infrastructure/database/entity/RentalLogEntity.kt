@@ -12,6 +12,6 @@ class RentalLogEntity(id: EntityID<Long>) : LongEntity(id) {
     var book by BookEntity referencedOn RentalLogs.book
     var user by UserEntity referencedOn RentalLogs.user
     var rentalDatetime by RentalLogs.rentalDatetime
-    var returnDeadline by RentalLogs.returnDeadline
     var returnDatetime by RentalLogs.returnDatetime
+    var returnDeadline by RentalLogs.returnDeadline
 }
