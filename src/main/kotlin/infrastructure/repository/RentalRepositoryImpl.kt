@@ -30,9 +30,19 @@ class RentalRepositoryImpl(
     }
 
     override fun endRental(rental: RentalInfo): RentalInfo = transaction {
-        rentalLogCompanion.findByIdAndUpdate(rental.id) { entity ->
+        // データベースの更新処理を実行する
+        val updateEntity = rentalLogCompanion.findByIdAndUpdate(rental.id) { entity ->
             entity.returnDatetime = rental.rentalDatetime
-        }?.let(::toModel) ?: throw IllegalArgumentException("Rental log not found")
+        }
+
+        // 更新が失敗した場合（該当IDが存在しない場合）は例外をスロー
+        if (updateEntity == null) {
+            throw IllegalStateException("Rental log not found")
+        }
+
+        // findByIdAndUpdateが返す値は使わずに、
+        // 引数で渡されたreturnDatetimeが設定済みのrentalオブジェクトをそのまま返す
+        rental
     }
 
     private fun toModel(entity: RentalLogEntity): RentalInfo = entity.run {
